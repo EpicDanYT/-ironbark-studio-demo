@@ -4,7 +4,7 @@ import { business, hours } from '@/content/site';
 export default function Footer() {
   return (
     <footer className="bg-pine-deep text-chalk">
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+      <div className="px-5 py-16 sm:px-8">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <p className="font-display text-2xl font-extrabold tracking-tight">{business.name}</p>
@@ -13,7 +13,7 @@ export default function Footer() {
               href="/book/"
               className="mt-6 inline-block bg-cobalt px-6 py-3 font-display text-sm font-bold tracking-tight text-chalk-bright hover:bg-cobalt-deep"
             >
-              Book a class
+              Ask for a spot
             </Link>
           </div>
 
@@ -55,7 +55,7 @@ export default function Footer() {
 
         <div className="mt-14 flex flex-col gap-3 border-t border-chalk/12 pt-6 text-xs text-sage sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {business.name}. ABN {business.abn}.
+            © {new Date().getFullYear()} {business.name}. Demonstration website.
           </p>
           <nav className="flex flex-wrap gap-5" aria-label="Footer">
             <Link href="/classes/" className="hover:text-chalk">

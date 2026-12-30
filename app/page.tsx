@@ -1,176 +1,128 @@
 import Link from 'next/link';
+import DayPicker from '@/components/DayPicker';
 import ImageSlot from '@/components/ImageSlot';
 import Reveal from '@/components/Reveal';
-import { business, differences, classTypes, intro, hours } from '@/content/site';
+import SixWeeks from '@/components/SixWeeks';
+import { business, classTypes, differences, hours, intro } from '@/content/site';
 
 export default function Home() {
   return (
     <>
-      {/* ---------------------------------------------------------------- Hero */}
-      <section className="bg-pine text-chalk">
-        <div className="mx-auto grid max-w-6xl gap-12 px-5 pt-16 pb-20 sm:px-8 sm:pt-24 sm:pb-28 lg:grid-cols-[1.15fr_1fr] lg:items-end lg:gap-16">
-          <div>
-            <p className="reveal font-display text-sm font-semibold tracking-tight text-cobalt">
-              {business.suburb}, {business.city}
-            </p>
-
-            <h1 className="reveal reveal-2 mt-5 text-display text-chalk-bright">
-              Strength
-              <br />
+      {/* Hero: the headline fills the screen, with the studio set into the middle line */}
+      <section className="overflow-hidden bg-cobalt text-chalk-bright">
+        <div className="px-5 pb-12 pt-8 sm:px-8 sm:pb-14">
+          <h1 className="hero-type">
+            <span className="block">Strength</span>
+            <span className="flex items-center gap-[0.14em]">
               takes
-              <br />
-              its time.
-            </h1>
+              <span className="hero-photo reveal reveal-2" aria-hidden="true">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/images/hero-studio.webp" alt="" className="h-full w-full object-cover" />
+              </span>
+            </span>
+            <span className="block text-right">its time.</span>
+          </h1>
 
-            <p className="reveal reveal-3 mt-8 max-w-lg text-lg leading-relaxed text-sage">
-              Ironbark is a reformer Pilates and strength studio built for people who want to keep
-              training for the next thirty years, not the next thirty days. Eight reformers, six
-              barbells, and a coach who knows your name and your springs.
+          <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+            <p className="max-w-2xl text-xl leading-relaxed">
+              Reformer Pilates and strength training in {business.suburb}, for people who want to be training in
+              thirty years, not just the next thirty days.
             </p>
-
-            <div className="reveal reveal-4 mt-10 flex flex-wrap items-center gap-4">
-              <Link
-                href="/book/"
-                className="bg-cobalt px-7 py-4 font-display text-base font-bold tracking-tight text-chalk-bright hover:bg-cobalt-deep"
-              >
-                Book a class
+            <div className="flex flex-wrap gap-4">
+              <Link href="/book/" className="bg-chalk-bright px-7 py-4 font-display text-base font-bold tracking-tight text-pine hover:bg-chalk">
+                Ask for a spot
               </Link>
-              <Link
-                href="/classes/"
-                className="border border-chalk/35 px-7 py-4 font-display text-base font-bold tracking-tight text-chalk hover:border-chalk"
-              >
+              <Link href="/classes/" className="border border-chalk-bright/60 px-7 py-4 font-display text-base font-bold tracking-tight hover:border-chalk-bright hover:bg-cobalt-deep">
                 See the timetable
               </Link>
             </div>
           </div>
-
-          <ImageSlot slot="heroMain" className="reveal reveal-4 w-full" />
         </div>
       </section>
 
-      {/* ------------------------------------------------------ Intro offer bar */}
-      <section className="bg-cobalt text-chalk-bright">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-5 py-6 sm:px-8">
-          <p className="max-w-2xl font-display text-base font-semibold tracking-tight sm:text-lg">
-            {intro.name} — {intro.price}. Any class in the timetable.
-          </p>
-          <Link
-            href="/book/"
-            className="border border-chalk-bright/60 px-5 py-2.5 font-display text-sm font-bold tracking-tight hover:bg-chalk-bright hover:text-cobalt"
-          >
-            Start here
-          </Link>
+      {/* The six-week block */}
+      <section className="px-5 py-20 sm:px-8 sm:py-28">
+        <div className="mb-12 grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+          <h2 className="max-w-4xl text-big">Week six is harder than week one.</h2>
+          <p className="max-w-md text-lg text-pine/80 lg:justify-self-end">{differences[2].body}</p>
         </div>
+        <SixWeeks />
       </section>
 
-      {/* ------------------------------------------------------- What's different */}
-      <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-        <Reveal>
-          <h2 className="max-w-3xl text-title">A small room, run properly.</h2>
-        </Reveal>
-
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
-          {differences.map((d, i) => (
-            <Reveal key={d.heading} delayMs={i * 90}>
-              <div className="bg-stone p-7">
-                <h3 className="text-heading">{d.heading}</h3>
-                <p className="mt-3 text-pine/75">{d.body}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-
-        <Reveal className="mt-16 grid gap-5 sm:grid-cols-2">
-          <ImageSlot slot="homeStrength" />
-          <ImageSlot slot="homeReformer" />
-        </Reveal>
-      </section>
-
-      {/* ------------------------------------------------------------- Classes */}
-      <section className="bg-stone">
-        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-          <Reveal className="flex flex-wrap items-end justify-between gap-6">
-            <h2 className="max-w-2xl text-title">What you can train here.</h2>
-            <div className="flex flex-wrap gap-3">
+      {/* Classes, as one long list */}
+      <section className="border-t-2 border-pine">
+        <h2 className="sr-only">Classes</h2>
+        <ul>
+          {classTypes.map((c) => (
+            <li key={c.id} className="border-b-2 border-pine">
               <Link
                 href="/classes/"
-                className="border border-pine/25 bg-chalk-bright px-5 py-2.5 font-display text-sm font-bold tracking-tight hover:border-pine/50"
+                className="group grid gap-x-10 gap-y-3 px-5 py-7 transition-colors duration-200 hover:bg-pine hover:text-chalk-bright focus-visible:bg-pine focus-visible:text-chalk-bright sm:px-8 lg:grid-cols-[1.35fr_1fr_9rem] lg:items-center lg:py-8"
               >
-                Full timetable
+                <h3 className="text-row transition-transform duration-300 lg:group-hover:translate-x-4">{c.name}</h3>
+                <p className="max-w-xl text-base leading-relaxed">{c.summary}</p>
+                <p className="font-display text-base font-bold tracking-tight lg:text-right">
+                  {c.length}
+                  <span className="ml-3 lg:ml-0 lg:block">{c.cap}</span>
+                </p>
               </Link>
-              <Link
-                href="/pricing/"
-                className="bg-cobalt px-5 py-2.5 font-display text-sm font-bold tracking-tight text-chalk-bright hover:bg-cobalt-deep"
-              >
-                Pricing
-              </Link>
-            </div>
-          </Reveal>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {classTypes.map((c, i) => (
-              <Reveal key={c.id} delayMs={(i % 3) * 80}>
-                <div className="flex h-full flex-col bg-chalk-bright p-7">
-                  <h3 className="font-display text-xl font-bold tracking-tight">{c.name}</h3>
-                  <p className="mt-1.5 font-display text-sm font-semibold tracking-tight text-cobalt">
-                    {c.length} · {c.cap}
-                  </p>
-                  <p className="mt-3 flex-1 text-base text-pine/75">{c.summary}</p>
-                </div>
-              </Reveal>
-            ))}
+      {/* A day at the studio */}
+      <section className="bg-pine text-chalk">
+        <div className="grid lg:grid-cols-2">
+          <ImageSlot slot="classesHeader" ratio="auto" className="min-h-[20rem] lg:h-full" />
+          <div className="px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+            <h2 className="mb-10 text-title text-chalk-bright">What&apos;s on today?</h2>
+            <DayPicker />
           </div>
         </div>
       </section>
 
-      {/* ---------------------------------------------------------- Studio band */}
-      <Reveal>
-        <ImageSlot slot="homeBand" className="w-full" />
-      </Reveal>
+      {/* How it is coached */}
+      <section className="grid items-center gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
+        <div>
+          <Reveal>
+            <h2 className="text-big">{differences[1].heading}</h2>
+          </Reveal>
+          <p className="mt-8 max-w-xl text-xl leading-relaxed text-pine/85">{differences[1].body}</p>
+          <h3 className="mt-10 text-heading">{differences[0].heading}</h3>
+          <p className="mt-3 max-w-xl text-lg text-pine/85">{differences[0].body}</p>
+        </div>
+        <ImageSlot slot="homeReformer" ratio="4 / 5" className="w-full" />
+      </section>
 
-      {/* --------------------------------------------------------------- Visit */}
-      <section className="bg-pine text-chalk">
-        <Reveal className="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-2">
+      {/* First offer and hours */}
+      <section className="bg-cobalt text-chalk-bright">
+        <div className="grid gap-14 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <div>
-            <h2 className="text-title text-chalk-bright">Come and try one.</h2>
-            <p className="mt-6 max-w-md text-lg text-sage">
-              The first class is the hardest one to book and the easiest one to do. If you are not
-              sure which class suits you, or you have an injury to work around, send an enquiry and
-              a coach will tell you where to start.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <Link
-                href="/book/"
-                className="bg-cobalt px-7 py-4 font-display text-base font-bold tracking-tight text-chalk-bright hover:bg-cobalt-deep"
-              >
-                Book a class
+            <p className="price-type">{intro.price}</p>
+            <h2 className="mt-6 text-title">{intro.name}.</h2>
+            <p className="mt-5 max-w-lg text-lg">{intro.detail}</p>
+            <div className="mt-9 flex flex-wrap gap-4">
+              <Link href="/book/" className="bg-chalk-bright px-7 py-4 font-display text-base font-bold tracking-tight text-pine hover:bg-chalk">
+                Ask for a spot
               </Link>
-              <Link
-                href="/book/#enquiry"
-                className="border border-chalk/35 px-7 py-4 font-display text-base font-bold tracking-tight text-chalk hover:border-chalk"
-              >
-                Ask a question first
+              <Link href="/pricing/" className="border border-chalk-bright/60 px-7 py-4 font-display text-base font-bold tracking-tight hover:border-chalk-bright hover:bg-cobalt-deep">
+                See all prices
               </Link>
             </div>
           </div>
-
-          <div className="lg:justify-self-end">
-            <h3 className="font-display text-sm font-bold tracking-tight text-cobalt">Open</h3>
-            <dl className="mt-5 space-y-3">
+          <div>
+            <h2 className="text-heading">Open</h2>
+            <dl className="mt-5">
               {hours.map((h) => (
-                <div key={h.days} className="flex justify-between gap-8 border-b border-chalk/12 pb-3">
-                  <dt className="text-chalk/90">{h.days}</dt>
-                  <dd className="text-sage">{h.open}</dd>
+                <div key={h.days} className="flex justify-between gap-8 border-b border-chalk-bright/30 py-3 text-lg">
+                  <dt>{h.days}</dt>
+                  <dd>{h.open}</dd>
                 </div>
               ))}
             </dl>
-            <address className="mt-8 text-sage not-italic">
-              {business.address.line1}
-              <br />
-              {business.address.line2}
-            </address>
           </div>
-        </Reveal>
+        </div>
       </section>
     </>
   );

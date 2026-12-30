@@ -16,39 +16,29 @@ export const business = {
   suburb: 'Marrickville',
   city: 'Sydney',
   address: {
-    line1: 'Unit 3, 122 Sydenham Road',
+    line1: 'Sydenham Road',
     line2: 'Marrickville NSW 2204',
     // Used to build the Google Maps embed and the "get directions" link.
-    mapQuery: '122 Sydenham Road, Marrickville NSW 2204, Australia',
+    mapQuery: 'Sydenham Road, Marrickville NSW 2204, Australia',
   },
-  phone: '(02) 7208 4416',
-  phoneHref: 'tel:+61272084416',
-  email: 'hello@ironbarkstudio.com.au',
-  instagram: '@ironbark.studio',
+  phone: '(02) 5550 4416',
+  phoneHref: 'tel:+61255504416',
+  email: 'hello@ironbark.example',
+  instagram: 'Instagram',
   instagramUrl: 'https://instagram.com',
-  abn: '61 208 447 913',
 } as const;
 
 // ---------------------------------------------------------------------------
 // BOOKING
 // ---------------------------------------------------------------------------
-// The site never takes a payment. "Book instantly" hands off to the studio's
-// real booking platform; everything else routes through the enquiry form.
-// Swap `platform.url` for the studio's live timetable link when it's ready.
+// The site never takes a payment or confirms a class by itself. People ask for
+// a spot through the form and the studio replies.
 
 export const booking = {
-  platform: {
-    name: 'Mindbody',
-    // ▸ REPLACE with the studio's live Mindbody timetable URL, e.g.
-    //   https://www.mindbodyonline.com/explore/locations/ironbark-studio
-    url: 'https://www.mindbodyonline.com/explore',
-    appNote:
-      'Ironbark runs on Mindbody. Book on the web, or grab the Mindbody app and search for Ironbark Studio to book and cancel from your phone.',
-  },
   // Cut-off for cancelling without losing the class credit.
   cancellationHours: 12,
   waitlistNote:
-    'Full classes open a waitlist. If a spot frees up you will be moved in automatically and notified — you can drop off the waitlist any time before the cut-off.',
+    'If a class is full, a coach will tell you and offer the next one with room. You can also ask to be told when a spot frees up.',
   // ▸ Paste a free access key from https://web3forms.com to make the enquiry
   //   form send real emails. Leave it empty and the form falls back to
   //   opening the visitor's own email app instead, pre-filled with what they
@@ -89,6 +79,16 @@ export const differences = [
     body: 'Programming runs in blocks that build on each other, so the work in week six is measurably harder than week one. You are training toward something, not attending a class.',
   },
 ] as const;
+
+// The six bars on the home page, one line per week.
+export const block = [
+  'Learn the setup',
+  'Same moves, steadier',
+  'Add a little load',
+  'Slow it down',
+  'Add load again',
+  'Test what changed',
+];
 
 // ---------------------------------------------------------------------------
 // CLASS TYPES
@@ -229,14 +229,22 @@ export const schedule = [
   },
 ] as const;
 
+// The colour of each class in the week view.
+export const classColours: Record<string, string> = {
+  'reformer-flow': 'bg-sky text-pine',
+  'reformer-strong': 'bg-cobalt text-chalk-bright',
+  strength: 'bg-pine text-chalk-bright',
+  mobility: 'bg-chalk-bright text-pine',
+};
+
 export const scheduleNote =
   'Semi-private and 1:1 sessions are booked directly with a coach and sit outside the class timetable. Public holiday hours are posted in the studio and on Instagram the week before.';
 
 // ---------------------------------------------------------------------------
 // PRICING
 // ---------------------------------------------------------------------------
-// Nothing is charged on this website. Prices are shown here; payment happens on
-// the booking platform or in the studio.
+// Nothing is charged on this website. Prices are shown here; payment happens
+// in the studio.
 
 export const intro = {
   name: 'Two weeks, three classes',
@@ -249,10 +257,10 @@ export const classPricing = {
   heading: 'Class packs',
   note: 'Packs work on every class in the timetable — reformer, strength and mobility. No lock-in, no joining fee.',
   items: [
-    { name: 'Casual class', price: '$38', detail: 'One class, no commitment.' },
-    { name: '5-class pack', price: '$175', detail: '$35 a class. Expires after 3 months.' },
-    { name: '10-class pack', price: '$320', detail: '$32 a class. Expires after 6 months.' },
-    { name: '20-class pack', price: '$580', detail: '$29 a class. Expires after 12 months.' },
+    { name: 'Casual class', price: '$38', classes: 1, detail: 'One class, no commitment.' },
+    { name: '5-class pack', price: '$175', classes: 5, detail: '$35 a class. Expires after 3 months.' },
+    { name: '10-class pack', price: '$320', classes: 10, detail: '$32 a class. Expires after 6 months.' },
+    { name: '20-class pack', price: '$580', classes: 20, detail: '$29 a class. Expires after 12 months.' },
   ],
 };
 
@@ -262,13 +270,15 @@ export const membershipPricing = {
   items: [
     {
       name: 'Foundation',
-      price: '$59',
+      price: '$52',
+      perWeek: 2,
       period: 'per week',
       detail: 'Two classes a week. Suits one reformer and one strength class.',
     },
     {
       name: 'Full',
-      price: '$89',
+      price: '$84',
+      perWeek: 4,
       period: 'per week',
       detail: 'Four classes a week. The membership most members land on.',
       featured: true,
@@ -276,6 +286,7 @@ export const membershipPricing = {
     {
       name: 'Unlimited',
       price: '$109',
+      perWeek: 7,
       period: 'per week',
       detail: 'Every class in the timetable, plus a 10% discount on 1:1 sessions.',
     },
@@ -324,13 +335,11 @@ export const coaches = [
   {
     name: 'Matthew Mackie',
     role: 'Strength coach',
-    photo: '/images/coach-matthew.webp',
     bio: 'Matthew came out of powerlifting and coaches the barbell classes. He is unhurried about technique and will spend a whole block on your setup if the setup is the problem. ASCA Level 1, Cert IV in Fitness.',
   },
   {
     name: 'Timothy Walters',
     role: 'Reformer and mobility coach',
-    photo: '/images/coach-timothy.jpg',
     bio: 'Timothy teaches most of the daytime reformer timetable and wrote the Mobility & Restore program. Comprehensive reformer certification, with additional training in working alongside physiotherapy referrals.',
   },
 ];
@@ -338,7 +347,7 @@ export const coaches = [
 export const studioFacts = [
   { label: 'Opened', value: '2021' },
   { label: 'Reformers', value: '8' },
-  { label: 'Largest class', value: '10 people' },
+  { label: 'Most people in a class', value: '10' },
   { label: 'Coaches', value: '3' },
 ];
 
@@ -404,24 +413,6 @@ export type ImageSlotDef = {
 };
 
 export const imageSlots: Record<string, ImageSlotDef> = {
-  heroMain: {
-    id: 'A1',
-    page: 'Home — hero',
-    label: 'Wide shot of the studio floor mid-class, reformers in a row',
-    search: 'reformer pilates studio wide interior',
-    ratio: '4 / 5',
-    src: '/images/hero-studio.webp',
-    alt: 'The reformer floor at Ironbark Studio',
-  },
-  homeStrength: {
-    id: 'A2',
-    page: 'Home — what we do',
-    label: 'Close crop: hands on a loaded barbell, chalk, natural light',
-    search: 'barbell hands chalk gym close up',
-    ratio: '1 / 1',
-    src: '/images/barbell-hands.jpg',
-    alt: 'A lifter setting their grip on a loaded barbell',
-  },
   homeReformer: {
     id: 'A3',
     page: 'Home — what we do',
@@ -431,22 +422,13 @@ export const imageSlots: Record<string, ImageSlotDef> = {
     src: '/images/reformer-coaching.webp',
     alt: 'A coach guiding a client through reformer work',
   },
-  homeBand: {
-    id: 'A4',
-    page: 'Home — full width band',
-    label: 'Full-bleed horizontal: studio interior, empty, warm afternoon light',
-    search: 'empty pilates studio interior natural light',
-    ratio: '21 / 9',
-    src: '/images/studio-band.avif',
-    alt: 'The Ironbark studio floor between classes',
-  },
   classesHeader: {
     id: 'B1',
     page: 'Classes — header',
     label: 'Overhead or high angle of a class in progress',
     search: 'group fitness class overhead view',
     ratio: '16 / 9',
-    src: '/images/classes-kettlebell-group.png',
+    src: '/images/classes-kettlebell-group.webp',
     alt: 'A small group strength class in progress',
   },
   founderPortrait: {
@@ -455,7 +437,7 @@ export const imageSlots: Record<string, ImageSlotDef> = {
     label: 'Portrait of the founder, environmental, in the studio, looking to camera',
     search: 'female fitness trainer portrait studio',
     ratio: '3 / 4',
-    src: '/images/founder-nadia.png',
+    src: '/images/founder-nadia.webp',
     alt: 'Nadia Farrell at Ironbark Studio',
   },
   aboutStudio: {
@@ -482,16 +464,16 @@ export const imageSlots: Record<string, ImageSlotDef> = {
     label: 'Vertical: someone checking their phone in the studio foyer, relaxed',
     search: 'woman phone gym reception relaxed',
     ratio: '3 / 4',
-    src: '/images/book-phone.png',
+    src: '/images/book-phone.webp',
     alt: 'A member booking a class on their phone',
   },
   visitExterior: {
     id: 'E1',
     page: 'Contact — location',
-    label: 'The studio entrance from the street, signage visible',
+    label: 'The studio, so people know what to look for',
     search: 'boutique fitness studio entrance exterior',
     ratio: '3 / 2',
-    src: '/images/studio-exterior.jpg',
-    alt: 'The entrance to Ironbark Studio on Sydenham Road',
+    src: '/images/studio-brick-interior.jpg',
+    alt: 'Inside the converted workshop at Ironbark Studio',
   },
 };

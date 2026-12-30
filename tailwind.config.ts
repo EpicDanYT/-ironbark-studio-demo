@@ -11,7 +11,9 @@ const config: Config = {
         'chalk-bright': '#FBFBF9',
         cobalt: '#2340F2',
         'cobalt-deep': '#1A30BA',
-        sage: '#8EA79A',
+        // Cobalt is unreadable on pine, so labels on dark sections use this.
+        sky: '#AEBBFF',
+        sage: '#A3BAAE',
         stone: '#E2E3DC',
         bark: '#C4C6BB',
       },
@@ -24,6 +26,8 @@ const config: Config = {
           'clamp(2.75rem, 8vw, 6.5rem)',
           { lineHeight: '0.9', letterSpacing: '-0.035em' },
         ],
+        big: ['clamp(2.75rem, 7.2vw, 7.5rem)', { lineHeight: '0.92', letterSpacing: '-0.035em' }],
+        row: ['clamp(2rem, 4.6vw, 4.5rem)', { lineHeight: '0.95', letterSpacing: '-0.03em' }],
         title: ['clamp(2rem, 4.6vw, 3.5rem)', { lineHeight: '0.98', letterSpacing: '-0.025em' }],
         heading: [
           'clamp(1.375rem, 2.2vw, 1.875rem)',

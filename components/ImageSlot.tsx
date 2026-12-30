@@ -5,6 +5,8 @@ type Props = {
   className?: string;
   /** Override the ratio defined in site.ts for a particular layout. */
   ratio?: string;
+  /** Which part of the photo to keep when it is cropped, e.g. '50% 20%'. */
+  position?: string;
 };
 
 /**
@@ -12,7 +14,7 @@ type Props = {
  * Until then it renders a labelled placeholder that names the shot, the search
  * term, and the aspect ratio — so the photo can be sourced without guessing.
  */
-export default function ImageSlot({ slot, className = '', ratio }: Props) {
+export default function ImageSlot({ slot, className = '', ratio, position }: Props) {
   const def = imageSlots[slot];
   const aspect = ratio ?? def.ratio;
 
@@ -20,7 +22,7 @@ export default function ImageSlot({ slot, className = '', ratio }: Props) {
     return (
       <div className={`overflow-hidden bg-stone ${className}`} style={{ aspectRatio: aspect }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={def.src} alt={def.alt} className="h-full w-full object-cover" loading="lazy" />
+        <img src={def.src} alt={def.alt} className="h-full w-full object-cover" style={{ objectPosition: position }} loading="lazy" />
       </div>
     );
   }

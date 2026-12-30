@@ -12,7 +12,7 @@ const links = [
 export default function Nav() {
   return (
     <header className="sticky top-0 z-50 border-b border-pine/12 bg-chalk/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-4 sm:px-8">
+      <div className="flex items-center justify-between gap-6 px-5 py-4 sm:px-8">
         <Link href="/" className="font-display text-lg font-extrabold tracking-tight">
           {business.name}
         </Link>
@@ -31,7 +31,7 @@ export default function Nav() {
             href="/book/"
             className="bg-cobalt px-5 py-2.5 font-display text-sm font-bold tracking-tight text-chalk-bright hover:bg-cobalt-deep"
           >
-            Book a class
+            Ask for a spot
           </Link>
         </nav>
 
@@ -55,7 +55,7 @@ export default function Nav() {
               href="/book/"
               className="mt-1 block bg-cobalt px-3 py-3 font-display text-sm font-bold tracking-tight text-chalk-bright"
             >
-              Book a class
+              Ask for a spot
             </Link>
           </div>
         </details>

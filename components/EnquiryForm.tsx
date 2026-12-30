@@ -87,6 +87,9 @@ export default function EnquiryForm() {
         <p className="mt-2 text-pine/75">
           A coach will get back to you {booking.enquiryResponseTime}.
         </p>
+        <p className="mt-2 font-semibold text-pine">
+          This is a demo, so your message went to Voltion and no class was booked.
+        </p>
       </div>
     );
   }
@@ -137,7 +140,7 @@ export default function EnquiryForm() {
         <div className="grid gap-6 sm:grid-cols-2">
           <div>
             <label htmlFor="phone" className="font-display text-sm font-bold tracking-tight">
-              Phone <span className="font-normal text-pine/50">(optional)</span>
+              Phone <span className="font-normal text-pine/75">(optional)</span>
             </label>
             <input id="phone" name="phone" type="tel" className={inputStyles} />
           </div>
@@ -161,7 +164,7 @@ export default function EnquiryForm() {
         <div>
           <label htmlFor="interest" className="font-display text-sm font-bold tracking-tight">
             Class you are curious about{' '}
-            <span className="font-normal text-pine/50">(optional)</span>
+            <span className="font-normal text-pine/75">(optional)</span>
           </label>
           <select id="interest" name="interest" className={inputStyles} defaultValue="">
             <option value="">Not sure yet — recommend something</option>
@@ -190,7 +193,7 @@ export default function EnquiryForm() {
           <label htmlFor="message" className="font-display text-sm font-bold tracking-tight">
             Anything a coach should know
           </label>
-          <p className="mt-1 text-sm text-pine/60">
+          <p className="mt-1 text-sm text-pine/75">
             Injuries, surgeries, how long since you last trained, what you are hoping to get out
             of it. The more detail, the more useful the reply.
           </p>
@@ -202,12 +205,12 @@ export default function EnquiryForm() {
           disabled={status === 'submitting'}
           className="justify-self-start bg-cobalt px-8 py-4 font-display text-base font-bold tracking-tight text-chalk-bright hover:bg-cobalt-deep disabled:cursor-not-allowed disabled:bg-pine/30"
         >
-          {status === 'submitting' ? 'Sending…' : 'Send an enquiry'}
+          {status === 'submitting' ? 'Sending…' : 'Send request'}
         </button>
 
-        <p className="text-sm text-pine/60">
-          Your details go to the studio inbox and nowhere else. Nothing is charged on this
-          website — all payments happen on {booking.platform.name} or in the studio.
+        <p className="text-sm text-pine/75">
+          Nothing is charged on this
+          website — all payments happen in the studio.
         </p>
       </form>
     </>

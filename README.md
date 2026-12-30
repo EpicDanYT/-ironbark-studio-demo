@@ -28,7 +28,7 @@ A few things worth knowing:
 - **Timetable and class descriptions can't drift apart.** Each session in `schedule`
   references a `classTypes` id, so a class renamed in one place is renamed everywhere.
 - **Pricing is display-only.** Nothing is charged on this site. Payment happens on the
-  booking platform or in the studio.
+  studio.
 
 ## Photos
 
@@ -46,16 +46,14 @@ The placeholder disappears and the photo takes its place. Nothing else changes.
 
 ## Booking
 
-The Book page has two paths:
+The site does not confirm classes by itself. The Book page sends a request through Web3Forms
+(`booking.formAccessKey` in `content/site.ts`) and the studio replies.
 
-1. **Book instantly** → hands off to Mindbody. Set the real timetable URL at
-   `booking.platform.url`.
-2. **Enquiry form** → a plain HTML POST. Set `booking.enquiryFormEndpoint` to a Formspree,
-   Basin or Netlify Forms endpoint. While it's empty the form renders disabled with a note,
-   rather than silently swallowing enquiries.
+## Demo details
 
-Mindbody is the placeholder platform. Momence, Hapana, Clubworx and Glofox all work the
-same way — swap the name and URL in `booking.platform`.
+The phone number is from the range set aside for made-up numbers, the email uses `.example`,
+and search engines are told not to list the site (`robots` in `app/layout.tsx`). Change all
+three before using this for a real client, and remove `components/DemoBar.tsx`.
 
 ## Deploying
 

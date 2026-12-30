@@ -127,6 +127,40 @@
     animation-delay: 0.27s;
   }
 
+  /* Home hero: sized by width, but never taller than the screen. */
+  .hero-type {
+    font-size: min(21vw, 26vh);
+    line-height: 0.86;
+    letter-spacing: -0.045em;
+  }
+  .hero-photo {
+    display: block;
+    height: 0.66em;
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    margin-top: 0.1em;
+  }
+  .price-type {
+    font-family: theme('fontFamily.display');
+    font-weight: 800;
+    font-size: clamp(7rem, 24vw, 21rem);
+    line-height: 0.78;
+    letter-spacing: -0.05em;
+  }
+
+  /* Six-week bars: sideways on a phone, upright on a bigger screen. */
+  .six-bar {
+    width: max(var(--share), 12rem);
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.8s cubic-bezier(0.16, 0.84, 0.44, 1) var(--wait);
+  }
+  .six-bar.is-loaded { clip-path: inset(0); }
+  @media (min-width: 768px) {
+    .six-bar { width: 100%; height: var(--share); }
+    .six-bar:not(.is-loaded) { clip-path: inset(100% 0 0 0); }
+  }
+
   @keyframes rise {
     from {
       opacity: 0;

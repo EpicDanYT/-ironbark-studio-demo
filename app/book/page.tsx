@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import ImageSlot from '@/components/ImageSlot';
+import Link from 'next/link';
+import PageHeader from '@/components/PageHeader';
 import Reveal from '@/components/Reveal';
 import EnquiryForm from '@/components/EnquiryForm';
 import { booking, business, intro } from '@/content/site';
@@ -7,84 +8,36 @@ import { booking, business, intro } from '@/content/site';
 export const metadata: Metadata = {
   title: `Book — ${business.name}`,
   description:
-    'Book a class at Ironbark Studio through Mindbody, or send an enquiry if you would rather ask a question first.',
+    'Ask for a spot in a class at Ironbark Studio, or send a question first.',
 };
 
 export default function BookPage() {
   return (
     <>
-      {/* -------------------------------------------------- Path one: book now */}
-      <section className="bg-pine text-chalk">
-        <div className="mx-auto grid max-w-6xl gap-14 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
-          <div>
-            <p className="font-display text-sm font-semibold tracking-tight text-cobalt">Book</p>
-            <h1 className="mt-4 text-title text-chalk-bright">
-              Pick a time. Two minutes, done.
-            </h1>
-            <p className="mt-6 max-w-xl text-lg text-sage">
-              The live timetable, your remaining credits and your bookings all sit on{' '}
-              {booking.platform.name}. Spots open at the same time each week and the popular classes
-              go quickly.
-            </p>
-
-            <a
-              href={booking.platform.url}
-              className="mt-10 inline-block bg-cobalt px-8 py-5 font-display text-lg font-bold tracking-tight text-chalk-bright hover:bg-cobalt-deep"
-              rel="noopener"
-            >
-              Book on {booking.platform.name}
-            </a>
-
-            <div className="mt-12 grid gap-8 sm:grid-cols-2">
-              <div className="bg-pine-deep/60 p-5">
-                <h2 className="font-display text-base font-bold tracking-tight text-chalk">
-                  First time here
-                </h2>
-                <p className="mt-2 text-sage">
-                  Create an account on {booking.platform.name}, choose the {intro.name} pass ({intro.price}), then
-                  book your first class. Arrive ten minutes early and a coach will set you up.
-                </p>
-              </div>
-
-              <div className="bg-pine-deep/60 p-5">
-                <h2 className="font-display text-base font-bold tracking-tight text-chalk">
-                  On your phone
-                </h2>
-                <p className="mt-2 text-sage">{booking.platform.appNote}</p>
-              </div>
-
-              <div className="bg-pine-deep/60 p-5">
-                <h2 className="font-display text-base font-bold tracking-tight text-chalk">
-                  Changing a booking
-                </h2>
-                <p className="mt-2 text-sage">
-                  Cancel more than {booking.cancellationHours} hours before the class and the credit
-                  goes straight back to your account. Inside {booking.cancellationHours} hours the
-                  class is used, because someone else could have taken the spot.
-                </p>
-              </div>
-
-              <div className="bg-pine-deep/60 p-5">
-                <h2 className="font-display text-base font-bold tracking-tight text-chalk">
-                  Class full
-                </h2>
-                <p className="mt-2 text-sage">{booking.waitlistNote}</p>
-              </div>
-            </div>
-          </div>
-
-          <ImageSlot slot="bookHeader" className="w-full lg:mt-16" />
+      <PageHeader
+        title="Pick a class. Ask for a spot."
+        intro={`Send a request and a coach replies ${booking.enquiryResponseTime} to say whether there is room.`}
+        slot="bookHeader"
+        position="50% 25%"
+      >
+        <div className="mt-9 flex flex-wrap gap-4">
+          <a href="#enquiry" className="bg-chalk-bright px-7 py-4 font-display text-base font-bold tracking-tight text-pine hover:bg-chalk">
+            Ask for a spot
+          </a>
+          <Link href="/classes/" className="border border-chalk-bright/60 px-7 py-4 font-display text-base font-bold tracking-tight hover:border-chalk-bright hover:bg-cobalt-deep">
+            See the timetable
+          </Link>
         </div>
-      </section>
+      </PageHeader>
 
       {/* ------------------------------------------------ Path two: enquiry form */}
       <section id="enquiry" className="scroll-mt-24">
-        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+        <div className="px-5 py-20 sm:px-8 sm:py-24">
           <div className="grid gap-14 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
             <Reveal>
-              <h2 className="text-title">Not ready to book?</h2>
+              <h2 className="text-big">Your request</h2>
               <p className="mt-6 text-lg text-pine/80">
-                Send a question instead. A coach reads every one of these and replies{' '}
+                Name the class and time you want, or just ask a question. A coach reads every one of these and replies{' '}
                 {booking.enquiryResponseTime} — no sales call, no membership pitch.
               </p>
 
@@ -99,7 +52,7 @@ export default function BookPage() {
                 <li>1:1 or semi-private sessions and when a coach has time free.</li>
               </ul>
 
-              <p className="mt-10 text-pine/70">
+              <p className="mt-10 text-pine/75">
                 You can also call{' '}
                 <a href={business.phoneHref} className="text-cobalt underline underline-offset-4">
                   {business.phone}
@@ -120,6 +73,22 @@ export default function BookPage() {
             </Reveal>
           </div>
         </div>
+      </section>
+
+      <section className="bg-pine text-chalk">
+        <dl className="grid gap-12 px-5 py-20 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
+          {[
+            ['First time here', `Ask for “${intro.name}” (${intro.price}) in your message. Arrive ten minutes early and a coach will set you up.`],
+            ['Paying', 'Nothing is charged on this website. You pay at the studio, before your first class.'],
+            ['Changing your mind', `Cancel more than ${booking.cancellationHours} hours before and the credit goes back to your account. Later than that, the class is used.`],
+            ['Class full', booking.waitlistNote],
+          ].map(([q, text]) => (
+            <div key={q}>
+              <dt className="font-display text-heading font-extrabold text-chalk-bright">{q}</dt>
+              <dd className="mt-3 text-lg text-chalk/85">{text}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
     </>
   );

@@ -8,27 +8,20 @@ import { business, classTypes, differences, hours, intro } from '@/content/site'
 export default function Home() {
   return (
     <>
-      {/* Hero: the headline fills the screen, with the studio set into the middle line */}
-      <section className="overflow-hidden bg-cobalt text-chalk-bright">
-        <div className="px-5 pb-12 pt-8 sm:px-8 sm:pb-14">
+      {/* Hero: headline on the left, one big photo running to the edge */}
+      <section className="grid bg-cobalt text-chalk-bright lg:min-h-[calc(100svh-7.75rem)] lg:grid-cols-[1.32fr_1fr]">
+        <div className="flex flex-col justify-between gap-10 px-5 pb-12 pt-10 sm:px-8 sm:pb-14">
           <h1 className="hero-type">
             <span className="block">Strength</span>
-            <span className="flex items-center gap-[0.14em]">
-              takes
-              <span className="hero-photo reveal reveal-2" aria-hidden="true">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/hero-studio.webp" alt="" className="h-full w-full object-cover" />
-              </span>
-            </span>
-            <span className="block text-right">its time.</span>
+            <span className="block">takes</span>
+            <span className="block">its time.</span>
           </h1>
-
-          <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
-            <p className="max-w-2xl text-xl leading-relaxed">
+          <div>
+            <p className="max-w-xl text-xl leading-relaxed">
               Reformer Pilates and strength training in {business.suburb}, for people who want to be training in
               thirty years, not just the next thirty days.
             </p>
-            <div className="flex flex-wrap gap-4">
+            <div className="mt-8 flex flex-wrap gap-4">
               <Link href="/book/" className="bg-chalk-bright px-7 py-4 font-display text-base font-bold tracking-tight text-pine hover:bg-chalk">
                 Ask for a spot
               </Link>
@@ -38,6 +31,7 @@ export default function Home() {
             </div>
           </div>
         </div>
+        <ImageSlot slot="homeHero" ratio="auto" position="41% 50%" className="aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:h-full" />
       </section>
 
       {/* The six-week block */}
@@ -83,7 +77,7 @@ export default function Home() {
       </section>
 
       {/* How it is coached */}
-      <section className="grid items-center gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
+      <section className="grid items-center gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
         <div>
           <Reveal>
             <h2 className="text-big">{differences[1].heading}</h2>
@@ -92,7 +86,7 @@ export default function Home() {
           <h3 className="mt-10 text-heading">{differences[0].heading}</h3>
           <p className="mt-3 max-w-xl text-lg text-pine/85">{differences[0].body}</p>
         </div>
-        <ImageSlot slot="homeReformer" ratio="4 / 5" className="w-full" />
+        <ImageSlot slot="homeCoaching" ratio="16 / 10" position="40% 50%" className="w-full" />
       </section>
 
       {/* First offer and hours */}

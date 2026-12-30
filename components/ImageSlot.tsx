@@ -20,7 +20,7 @@ export default function ImageSlot({ slot, className = '', ratio, position }: Pro
 
   if (def.src) {
     return (
-      <div className={`overflow-hidden bg-stone ${className}`} style={{ aspectRatio: aspect }}>
+      <div className={`overflow-hidden bg-stone ${className}`} style={aspect === 'auto' ? undefined : { aspectRatio: aspect }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={def.src} alt={def.alt} className="h-full w-full object-cover" style={{ objectPosition: position }} loading="lazy" />
       </div>

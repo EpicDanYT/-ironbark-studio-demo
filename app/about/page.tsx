@@ -45,7 +45,7 @@ export default function AboutPage() {
           ))}
         </dl>
         <div className="grid lg:grid-cols-[1fr_1.3fr]">
-          <ImageSlot slot="aboutStudio" ratio="auto" position="50% 70%" className="h-[26rem] lg:h-full lg:min-h-[40rem]" />
+          <ImageSlot slot="aboutStudio" ratio="auto" position="16% 50%" className="h-[26rem] lg:h-full lg:min-h-[40rem]" />
           <div className="flex flex-col justify-center px-5 py-16 sm:px-8 sm:py-20 lg:px-16">
             <h2 className="text-big text-chalk-bright">Nowhere to hide.</h2>
             <div className="mt-8 max-w-xl space-y-5 text-xl leading-relaxed">
@@ -62,7 +62,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="grid lg:grid-cols-[1.3fr_1fr]">
+      <section>
+        <ImageSlot slot="aboutReformer" ratio="auto" position="50% 45%" className="aspect-[4/3] sm:aspect-[5/2]" />
         <div className="px-5 py-20 sm:px-8 sm:py-28">
           <h2 className="text-big">On the floor with you</h2>
           <ul className="mt-12 border-t-2 border-pine">
@@ -80,7 +81,6 @@ export default function AboutPage() {
             Ask for a spot
           </Link>
         </div>
-        <ImageSlot slot="aboutCoaching" ratio="auto" position="60% 50%" className="h-[24rem] lg:h-full" />
       </section>
     </>
   );

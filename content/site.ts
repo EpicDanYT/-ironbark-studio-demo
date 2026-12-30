@@ -413,14 +413,23 @@ export type ImageSlotDef = {
 };
 
 export const imageSlots: Record<string, ImageSlotDef> = {
-  homeReformer: {
+  homeHero: {
+    id: 'A1',
+    page: 'Home, top of the page',
+    label: 'A coach helping one person on a reformer, both faces visible',
+    search: 'pilates reformer coach client',
+    ratio: '16 / 9',
+    src: '/images/coach-reformer.webp',
+    alt: 'A coach guiding a man through a seated reformer exercise',
+  },
+  homeCoaching: {
     id: 'A3',
-    page: 'Home — what we do',
-    label: 'Single person on a reformer, side angle, coach in frame',
-    search: 'pilates reformer instructor correcting form',
-    ratio: '1 / 1',
-    src: '/images/reformer-coaching.webp',
-    alt: 'A coach guiding a client through reformer work',
+    page: 'Home, how it is coached',
+    label: 'A coach watching one person lift a barbell',
+    search: 'coach barbell deadlift client',
+    ratio: '16 / 9',
+    src: '/images/coach-barbell.webp',
+    alt: 'A coach watching a woman finish a barbell deadlift',
   },
   classesHeader: {
     id: 'B1',
@@ -446,17 +455,17 @@ export const imageSlots: Record<string, ImageSlotDef> = {
     label: 'Architectural detail: the roller door, brick, or the converted workshop shell',
     search: 'converted warehouse gym brick interior',
     ratio: '4 / 3',
-    src: '/images/studio-brick-interior.jpg',
-    alt: 'The converted joinery workshop that houses the studio',
+    src: '/images/studio-room.webp',
+    alt: 'The studio, with reformers on the left and the lifting rack on the right',
   },
-  aboutCoaching: {
+  aboutReformer: {
     id: 'C3',
-    page: 'About — coaching',
-    label: 'Coach demonstrating a movement to one person, hands-on',
-    search: 'personal trainer coaching client technique',
-    ratio: '4 / 3',
-    src: '/images/coach-client-session.jpg',
-    alt: 'A coach demonstrating a movement',
+    page: 'About, above the coaches',
+    label: 'One person holding a plank on a reformer, side on',
+    search: 'pilates reformer plank side view',
+    ratio: '16 / 9',
+    src: '/images/reformer-plank.webp',
+    alt: 'A woman holding a long plank on a reformer',
   },
   bookHeader: {
     id: 'D1',
@@ -473,7 +482,7 @@ export const imageSlots: Record<string, ImageSlotDef> = {
     label: 'The studio, so people know what to look for',
     search: 'boutique fitness studio entrance exterior',
     ratio: '3 / 2',
-    src: '/images/studio-brick-interior.jpg',
-    alt: 'Inside the converted workshop at Ironbark Studio',
+    src: '/images/studio-room.webp',
+    alt: 'Inside Ironbark Studio, with reformers along one wall and a lifting rack opposite',
   },
 };
